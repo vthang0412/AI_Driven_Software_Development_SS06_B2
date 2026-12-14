@@ -1,0 +1,7 @@
+Mục tiêu: Thêm endpoint PATCH /tasks/<id>/due-date để đổi hạn của một việc đã có, để Hà làm nút "Dời hạn" trên app di động khi khách đổi lịch.
+Bối cảnh: API backend Todo của nhóm trong thư mục này (Node 22, không framework). Thân yêu cầu là JSON có hạn mới dạng YYYY-MM-DD, cùng tên trường hạn như khi thêm việc bằng POST /tasks. App của Hà hiện thông báo theo phản hồi lỗi của API.
+Ràng buộc: Thành công thì trả mã 200 và việc sau khi đổi hạn, hạn mới được lưu lại. Hạn sai dạng, ngày không có thật (2026-02-30) hoặc thiếu hạn: trả 400. Số việc sai: 400; việc không có: 404. Khi lỗi, dữ liệu giữ nguyên. Các endpoint đã có giữ nguyên cách chạy. Không cài gói npm, không git commit.
+Tiêu chí hoàn thành:
+- npm test: # fail 0, có test mới cho: đổi hạn đúng, ngày 2026-02-30, việc #99.
+- Đổi hạn việc #2 thành 2026-12-20 rồi GET /tasks/2: hạn là 2026-12-20, các trường khác giữ nguyên.
+- Hạn 2026-02-30, hạn 20/12/2026, thân không có hạn: mã 400; việc #99: mã 404; dữ liệu giữ nguyên.

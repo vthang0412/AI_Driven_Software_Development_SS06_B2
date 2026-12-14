@@ -1,0 +1,8 @@
+Mục tiêu: Thêm endpoint GET /tasks/upcoming trả các việc sắp đến hạn, để đầu tuần chị Linh biết việc nào cần dồn sức.
+Bối cảnh: API todo-api trong thư mục này, đã có AGENTS.md của nhóm. App di động của Hà sẽ gọi endpoint này. Việc sắp đến hạn là việc chưa xong có hạn từ hôm nay đến hết days ngày tới; days là tham số tùy chọn, mặc định 7, nhận số nguyên từ 1 đến 30.
+Ràng buộc: Trả mã 200 và một mảng việc, mỗi việc thêm số ngày còn lại đến hạn; gần hạn nhất trước, cùng hạn thì số việc nhỏ trước. days sai thì trả 400. Làm theo AGENTS.md.
+Tiêu chí hoàn thành:
+- npm run check: "Kiểm tên: 0 lỗi." và # fail 0.
+- node scripts/try-call.js GET /tasks/upcoming --today 2026-12-07: HTTP 200, đúng ba việc #2, #5, #3 theo thứ tự đó, còn 3, 6, 7 ngày.
+- node scripts/try-call.js GET "/tasks/upcoming?days=0" --today 2026-12-07, và days=31, days=abc: HTTP 400.
+- git status --short: chỉ có src/routes/tasks.js, src/server.js, docs/api.md và một tệp test mới trong test/.

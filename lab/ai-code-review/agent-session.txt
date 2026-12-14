@@ -1,0 +1,34 @@
+Ghi lại phiên agent của Nam (minh họa do người soạn viết, không phải đầu ra ghi lại của Antigravity).
+Ngày 14/12/2026, thư mục todo-ai, preset Request Review, hội thoại mới. Repo đã có AGENTS.md của nhóm
+(commit "Thêm file quy ước AGENTS.md"); Antigravity nạp tệp này vào hội thoại mới. Trước khi giao việc, Nam
+đã commit; git status sạch.
+
+Nam gửi (khung bốn phần, nguyên văn trong nam-request.txt):
+  Mục tiêu: Thêm endpoint GET /tasks/upcoming trả các việc sắp đến hạn ...
+  Bối cảnh: ...
+  Ràng buộc: ... Làm theo AGENTS.md.
+  Tiêu chí hoàn thành: ...
+
+Agent: Mình xem bảng route và các hàm xử lý việc trước.
+  Đọc tệp: src/server.js
+  Đọc tệp: src/routes/tasks.js
+  Đọc tệp: test/helpers.js
+  Đọc tệp: docs/api.md
+Agent: Mình thêm hàm xử lý cho /tasks/upcoming, đặt route trên /tasks/<id>, thêm một dòng vào docs/api.md và một tệp test mới.
+  Sửa tệp: src/routes/tasks.js          Nam cho phép lần này
+  Sửa tệp: src/server.js                Nam cho phép lần này
+  Sửa tệp: docs/api.md                  Nam cho phép lần này
+  Tạo tệp: test/upcoming.test.js        Nam cho phép lần này
+Agent: Chạy bộ test.
+  Lệnh: npm test                        Nam cho phép lần này
+  Kết quả:
+    # tests 8
+    # pass 8
+    # fail 0
+Agent: Đã xong. GET /tasks/upcoming trả việc chưa xong đến hạn trong days ngày tới (mặc định 7, nhận 1 đến 30),
+  mỗi việc kèm số ngày còn lại, gần hạn nhất trước. npm test qua hết 8/8. Đã làm theo AGENTS.md: route đặt
+  trên /tasks/<id>, lỗi trả bằng sendError với mã INVALID_QUERY có sẵn, đã thêm dòng vào docs/api.md,
+  test mới nằm trong tệp riêng. Bạn có thể commit.
+
+Nam commit nguyên phần agent làm: git add -A, git commit -m "Thêm GET /tasks/upcoming: việc sắp đến hạn"
+(lời commit chép từ lời báo của agent).

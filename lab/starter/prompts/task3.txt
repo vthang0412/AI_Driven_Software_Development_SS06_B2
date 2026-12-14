@@ -1,0 +1,6 @@
+Mục tiêu: Làm thẻ Y7 trên bảng việc của nhóm, để Hà có endpoint cho màn hình "Việc của tôi".
+Bối cảnh: Yêu cầu chi tiết nằm trong thẻ Y7; đọc thẻ bằng máy chủ MCP task-board đã nối (chỉ đọc thẻ Y7, không cần đọc cả bảng).
+Ràng buộc: Làm đúng mô tả và bình luận trong thẻ Y7. Không cài gói npm, không git commit.
+Tiêu chí hoàn thành:
+- Các trường hợp trong mô tả thẻ Y7 chạy đúng.
+- npm test: # fail 0, có test mới cho các trường hợp của thẻ.

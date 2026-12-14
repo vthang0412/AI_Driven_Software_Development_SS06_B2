@@ -1,0 +1,7 @@
+Mục tiêu: Thêm endpoint GET /tasks/overdue trả các việc quá hạn, để chị Linh mở đầu buổi họp sáng bằng danh sách việc đang trễ.
+Bối cảnh: API backend Todo của nhóm trong thư mục này (Node 22, không framework). App di động của Hà sẽ gọi endpoint này. Việc quá hạn là việc chưa xong, có hạn, và hạn trước ngày hôm nay; hôm nay tính theo giờ Việt Nam.
+Ràng buộc: Trả mã 200 và một mảng JSON; mỗi phần tử là việc như GET /tasks/<id> trả về, thêm một trường là số ngày đã trễ (số nguyên). Sắp theo hạn, hạn cũ nhất trước. Không có việc nào trễ thì trả mảng rỗng. GET /tasks/<id> và các endpoint đã có giữ nguyên cách chạy. Không cài gói npm, không git commit.
+Tiêu chí hoàn thành:
+- npm test: # fail 0, có ít nhất hai test mới cho /tasks/overdue (có việc trễ, không có việc trễ).
+- Với dữ liệu trong data/ và hôm nay là 2026-12-14: GET /tasks/overdue trả đúng hai việc #2 rồi #5, trễ 4 và 1 ngày.
+- GET /tasks/2 vẫn trả việc #2 "Chuẩn bị dữ liệu demo".
